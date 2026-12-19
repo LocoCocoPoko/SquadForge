@@ -16,6 +16,7 @@
 :root {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scrollbar-color: transparent transparent;
   color: var(--color-ink);
   background: var(--color-canvas);
   font-synthesis: none;
@@ -31,6 +32,17 @@
 body {
   margin: 0;
   min-width: 320px;
+  scrollbar-color: auto;
+}
+
+:root::-webkit-scrollbar:vertical,
+:root::-webkit-scrollbar-track:vertical,
+:root::-webkit-scrollbar-track-piece:vertical,
+:root::-webkit-scrollbar-thumb:vertical,
+:root::-webkit-scrollbar-button:vertical {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 button,
 input,
