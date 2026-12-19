@@ -1,4 +1,5 @@
 .landing-page {
+  --landing-navbar-height: 76px;
   background: var(--color-surface);
   color: var(--color-ink);
 }
@@ -14,7 +15,7 @@
 }
 
 .landing-header-inner {
-  min-height: 76px;
+  min-height: var(--landing-navbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -324,7 +325,7 @@
 
 .landing-section {
   padding-block: 70px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: calc(var(--landing-navbar-height) + 20px);
 }
 .landing-section-heading {
   margin-bottom: 32px;
@@ -611,8 +612,8 @@
 }
 
 @media (max-width: 760px) {
-  .landing-header-inner {
-    min-height: 66px;
+  .landing-page {
+    --landing-navbar-height: 66px;
   }
   .landing-menu-toggle {
     display: inline-grid;
