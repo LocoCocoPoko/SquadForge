@@ -1,0 +1,112 @@
+.demo-account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--color-border);
+  padding: 6px 9px;
+  border-radius: 10px;
+  color: var(--color-ink);
+  background: white;
+  text-align: left;
+}
+.demo-account-trigger:hover {
+  background: #f6f7fb;
+  border-color: #c8cbdc;
+}
+.demo-account-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+}
+.demo-account-trigger strong,
+.demo-account-option strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.demo-account-trigger small,
+.demo-account-option small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 10px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.demo-account-trigger > svg {
+  color: var(--color-muted);
+}
+.demo-account-list {
+  display: grid;
+  gap: 7px;
+}
+.demo-account-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.demo-account-option:hover {
+  background: #f7f7fd;
+}
+.demo-account-option--active {
+  border-color: #cbc6fb;
+  background: #f2f0ff;
+}
+.demo-account-option > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.demo-account-option strong {
+  font-size: 13px;
+}
+.demo-account-option small {
+  font-size: 11px;
+}
+.demo-active-check {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.demo-account-reset {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border);
+}
+.demo-account-reset p {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.demo-create-profile { margin-top: 14px; }
+.demo-storage-warning {
+  border: 1px solid #edcf9a;
+  color: #825116;
+  background: #fff8e8;
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+@media (max-width: 1180px) {
+  .topbar-campus {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .demo-account-trigger > span:nth-child(2) {
+    display: none;
+  }
+  .demo-account-trigger {
+    padding: 5px;
+    gap: 4px;
+  }
+  .demo-account-trigger > svg {
+    width: 14px;
+  }
+}
