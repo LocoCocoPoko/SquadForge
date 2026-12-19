@@ -1,15 +1,15 @@
 # SquadForge — Project status and implementation plan
 
 **Current phase** — Phase 10, Deployment and GitHub  
-**Status** — Phase 9 approved. Phase 10 local release preparation and production build verification complete. GitHub and Vercel account authorization is required before publishing and hosted testing.  
+**Status** — Phase 10 complete for the deployed SquadForge hackathon prototype. Private GitHub source, Vercel production deployment, hosted feature and authentication tests, access-control checks and temporary fixture cleanup have all been verified. Roadmap implementation complete, awaiting owner review.  
 **Product** — SquadForge, a team formation platform for RSET students  
 **Tagline** — Find Your Team. Forge Your Future.
 
 ## 1. Repository inspection
 
-- At Phase 0 inspection, `D:\SquadForge` was empty. It now contains an initialized React/Vite project, source files, dependencies and the build configuration created in Phase 1. Git initialization is still pending.
+- At Phase 0 inspection, `D:\SquadForge` was empty. It now contains the implemented React/Vite application, a Git repository tracking the private GitHub source, and deployment configuration.
 - Node.js 22.17.1, npm 10.9.2 and Git 2.49.0 are available locally.
-- No Supabase URL, public client key, Supabase access token, Vercel token or GitHub token was found in the checked environment variables. Connected account access has yet to be established.
+- At Phase 0, backend credentials and connected account access were unavailable. Phase 8 configured Supabase, and Phase 10 established authorized GitHub and Vercel access. Local credentials remain ignored by Git.
 - All four supplied reference screenshots were reviewed. There is no existing code to preserve or migrate.
 - Phase 0 produced the approved architecture and sequence. Phase 1 created the frontend foundation and component preview. Phase 2 established the public landing page. Phase 3 implemented Open Slot and the persistent demo recruitment service. Phase 4 implemented opportunity discovery, bookmarks and linked team formation. Phase 5 implemented idea discovery, interest management, student profile previews and team formation with selected collaborators.
 
@@ -283,13 +283,13 @@ Phase 3 establishes role consistency during acceptance, while Phase 7 develops t
 - [x] Obtain explicit approval to start Phase 9.
 - [x] Complete the Phase 9 application audit, repair verified defects, rerun affected checks and verify temporary fixture cleanup.
 - [x] Obtain explicit approval for Phase 10 after Phase 9 review.
-- [ ] Complete Phase 10 only after approval.
-- [ ] Confirm and configure registered campus enrollment policy before production deployment. Development permits any confirmed email.
-- [ ] Establish GitHub and Vercel access for deployment.
+- [x] Complete Phase 10 after approval, including hosted testing and verified cleanup.
+- [ ] Confirm the campus enrollment policy and broader email delivery configuration before a general campus rollout. The deployed prototype retains the approved verified-email development policy.
+- [x] Establish GitHub and Vercel access for deployment.
 
-**Known issues and phase boundaries** — Demo mode uses fictional opportunities and local browser storage, isolated from the authenticated Supabase workspace. Web Locks serialize demo writes across tabs when supported. The fallback re-reads the latest snapshot but cannot guarantee cross-tab transaction isolation on browsers without Web Locks. The live opportunity catalog starts empty and is curated separately. GitHub requests remain subject to unauthenticated API rate limits. Scheduling compatibility is approximate. Resend SMTP and the local authentication redirect are configured and verified with an authorized development inbox. Delivery to arbitrary recipients was not tested. Broader email delivery requires an appropriate verified sending domain, and production enrollment policy, deployed redirect configuration and deployment access remain outstanding.
+**Known issues and phase boundaries** — Demo mode uses fictional opportunities and local browser storage, isolated from the authenticated Supabase workspace. Web Locks serialize demo writes across tabs when supported. The fallback re-reads the latest snapshot but cannot guarantee cross-tab transaction isolation on browsers without Web Locks. The live opportunity catalog starts empty and is curated separately. GitHub requests remain subject to unauthenticated API rate limits. Scheduling compatibility is approximate. Resend SMTP and the local and hosted authentication redirects have been verified with an authorized development inbox. Delivery to arbitrary recipients was not tested. Broader email delivery requires appropriate sender-domain configuration, and general campus enrollment policy remains for the owner to confirm before broader rollout.
 
-**Next step** — Authorize GitHub and Vercel access, then complete repository publication, hosted deployment and production verification.
+**Next step** — Owner review of the completed original roadmap and deployed prototype.
 
 ## 10. Setup instructions
 
@@ -300,9 +300,9 @@ npm ci
 npm run dev
 ```
 
-Open the development URL printed by Vite (normally `http://127.0.0.1:5173/`). The landing page at `/`, Open Slot at `/open-slots`, team details at `/teams/:teamId`, Opportunities Hub at `/opportunities`, opportunity details at `/opportunities/:opportunityId`, Ideas at `/ideas`, idea details at `/ideas/:ideaId` and Phase 1 component preview at `/component-preview` work without credentials. Run `npm run typecheck` for TypeScript validation and `npm run build` to verify the production bundle. Production configuration will be documented in `.env.example` and README as part of backend integration, with the Supabase project URL and public browser key supplied through environment variables.
+Open the development URL printed by Vite (normally `http://127.0.0.1:5173/`). The landing page at `/`, Open Slot at `/open-slots`, team details at `/teams/:teamId`, Opportunities Hub at `/opportunities`, opportunity details at `/opportunities/:opportunityId`, Ideas at `/ideas`, idea details at `/ideas/:ideaId` and Phase 1 component preview at `/component-preview` work in demo mode without credentials. Run `npm run typecheck` for TypeScript validation and `npm run build` to verify the production bundle. Installation, production configuration and demo instructions are provided in `.env.example`, `README.md` and `supabase/README.md`.
 
-No hosted or repository URL exists in the inspected workspace at this stage.
+Hosted prototype: https://squadforge-rosy.vercel.app/. Private source repository: https://github.com/LocoCocoPoko/SquadForge.
 
 ## 11. Phase 1 implementation and verification
 
@@ -610,13 +610,63 @@ The owner approved the original roadmap's final deployment phase. The applicatio
 
 The local environment file was hash-checked before and after the build and remained identical. No Supabase rows, authentication settings or migrations were modified during this stage. No temporary production test accounts or records were created.
 
-### Remaining deployment steps and access
+### GitHub publication and Vercel import
 
-- GitHub and Vercel connectors are not installed, no configured GitHub or Vercel token was present, and a noninteractive Git credential lookup returned no GitHub credential. Git Credential Manager is installed and supports browser sign-in. The owner must authorize GitHub and sign in to Vercel. The target repository and visibility must be confirmed before publication.
-- After authorization, create or connect the remote repository and push the reviewed source. Import the repository into Vercel; verify the production environment variables there before deploying. Configure the exact hosted `/auth` redirect and site URL in Supabase, preserving the existing local redirect.
-- Confirm production enrollment policy and email delivery requirements. The existing verified-email development policy and authorized-inbox SMTP test remain documented in Phase 8.
-- Test the actual hosted URL for routing, authentication, persistence, shared feature workflows, demo isolation, error states and responsive behavior. Remove temporary production fixtures and independently verify cleanup. Update this status with actual test outcomes and final URLs.
+Git Credential Manager browser authentication succeeded; GitHub's authenticated user endpoint verified `LocoCocoPoko`. A private, empty `LocoCocoPoko/SquadForge` GitHub repository was created, and the reviewed initial commit `c9c0f06ed3423cbf9a3d91555f76098ea2556949` was pushed. A remote SHA check matched the local commit exactly. The owner confirmed that the repository should remain private.
 
-**GitHub repository URL** — Pending account authorization and publication.  
-**Hosted application URL** — Pending account authorization and deployment.  
-**Hosted verification** — Pending; no deployment has taken place.
+Vercel's signed-in Hobby dashboard recognized the new GitHub repository. The reviewed repository import form was opened with the Vite preset, repository root, `squadforge` project name and existing `vercel.json` deployment settings. The three validated production environment variables were imported from an ignored local file, including live workspace mode. The deployment submission returned an error saying the repository could not be found or accessed. Existing private repository visibility was retained and no database changes were made. The Vercel GitHub App must be granted access to SquadForge before retrying. A production project URL has not been verified.
+
+After the owner granted repository access, the existing Vercel import form still contained all three correct environment settings for Production and Preview. A retry returned the same repository-access error. GitHub's installed Vercel App settings independently confirmed `LocoCocoPoko/SquadForge` was selected, but also showed an outstanding app permissions update requesting Actions read access and Workflows read/write access. The permission review page was opened for the owner to review and authorize. No additional project, repository, deployment or database record was created. Hosted verification remains pending.
+
+The owner subsequently accepted the requested GitHub App permission update. Retrying the original Vercel import still returned the repository-access error. Vercel's standard New Project repository selector was then inspected without creating a project. It offered a GitHub provider connection instead of an authorized repository list. Selecting GitHub opened the Vercel **Verify to Connect** identity dialog, which requires the owner to request and enter an emailed six-digit code before connecting GitHub. The dialog was left open for manual verification. The original import form and its three environment variables remain available in the other Vercel tab.
+
+### Production deployment and hosted checks
+
+After the owner completed identity verification, Vercel's authentication settings showed the connected GitHub account. The refreshed repository selector listed the existing private SquadForge repository and its `main` branch. The authorized import created the single `squadforge` Vercel project on the Hobby plan, using the Vite configuration committed in `vercel.json`. Vercel reported **Deployed to Production** after a successful 24-second build. The verified production alias is `https://squadforge-rosy.vercel.app/`. The corresponding deployment inspection page is `https://vercel.com/steve-jacobs-projects/squadforge/4NLFPrmDZoEfnT9LmfcGETtGBLuq`.
+
+The three required environment-variable names and their Production/Preview scope were verified in the import form. The hosted JavaScript bundle was subsequently compared privately against the configured project and publishable key, and the email-based signup form was confirmed to use the live backend. No credential values were committed. The temporary environment import file was deleted after deployment. Supabase Auth's Site URL was saved as the production origin, and the exact hosted `/auth` callback was added to the redirect allowlist. The original local development callback remained present. No application tables, migration definitions or existing data were changed by these deployment settings.
+
+| Executed hosted check | Result |
+| --- | ---: |
+| Public SPA HTTP routes | 8 passed (HTTP 200 and application shell) |
+| Actual hosted configuration and anonymous access | 7 passed (correct public client, email verification required, unauthorized direct profile and snapshot access denied) |
+| Hosted shared components and responsive shell | 27 passed |
+| Hosted landing and navigation | 57 passed |
+| Hosted demo Open Slot | 79 passed |
+| Hosted demo Opportunities | 85 passed |
+| Hosted demo Idea-to-Team | 88 passed |
+| Hosted demo profiles and GitHub integration | 26 passed (six actual public repositories retrieved) |
+| Hosted profile visibility | 9 passed |
+| Hosted opportunity-link navigation | 3 passed |
+| Hosted demo matching and dashboard | 39 passed |
+| Actual hosted auth-to-demo entry | 9 passed (one per isolated browser suite) |
+| Hosted real SMTP signup | 4 passed (registration, verification dispatch, retained unconfirmed state, unverified sign-in rejection) |
+
+The successful browser suites reported zero uncaught runtime errors. Responsive layouts, refresh persistence in the isolated demo, role and acceptance/rejection workflows, idea formation, and GitHub API data were exercised on the actual production URL. The initial hosted signup harness still pointed to the old local server; correcting it to the production URL yielded the four successful hosted signup checks. The signup used the owner's previously authorized development inbox and the database independently confirmed a new temporary identity with confirmation dispatched. The owner subsequently clicked the hosted signup verification link. Supabase confirmed the exact temporary account was verified, and its edge logs contained a verification request with the deployed domain. A fresh browser then logged in using the verified account and reached actual student profile onboarding.
+
+### Authenticated production workflow tests
+
+| Executed check | Result |
+| --- | ---: |
+| Hosted email confirmation and redirect | Verified in Auth records and edge logs |
+| Live recruitment and opportunity integration | 34 browser assertions passed (verified login, onboarding, profile, bookmark, event-linked team, second account application and matching, acceptance, skill coverage, refresh, logout and demo/live isolation) |
+| Authenticated GitHub and Idea-to-Team | 24 browser assertions passed (profile edit and refresh, six real public repositories with language/activity, idea publication, second-account interest, creator review, collaborator formation and linked team persistence) |
+| Selected collaborator, removal and rejection retest | 22 browser assertions passed (correct selected badge, membership and vacancy, mobile dashboard, removal, updated idea interest, reopened-role matching, application and rejection persistence) |
+| Live API persistence and access control | 17 checks passed (separate authenticated identities and data visibility, private bookmarks, accepted applications, duplicate prevention, direct-write denial, creator-only edits, linked team membership and anonymous access denial) |
+
+The initial live Idea-to-Team test stopped at an incorrect test expectation that the accepted interest badge read `Accepted`. The actual implemented label is `Selected`; the hosted database already showed the accepted status and two linked team members. The targeted browser retest used the expected label and passed, then exercised member removal and application rejection. No application code changes were necessary. The completed browser suites reported no uncaught runtime errors. Across Phase 10, 506 browser assertions passed, including nine hosted demo-entry assertions, four signup assertions and the authenticated workflow checks. The eight public HTTP route checks, seven deployed configuration/anonymous-access checks and 17 authenticated API checks also passed.
+
+### Temporary record cleanup and integrity verification
+
+Two temporary users and profiles (one real signup and one pre-confirmed applicant), two temporary teams, one temporary idea, one temporary catalog opportunity and two applications were used for the production workflows. Before cleanup, the database independently confirmed that no non-test users, members, applications, ideas, interests, teams or bookmarks were linked to these fixtures in either direction. A guarded transaction removed only the exact temporary records and their associated rows. An independent post-cleanup audit returned zero fixture users, identity records, sessions, refresh tokens, profiles, teams, ideas or opportunities. The before/after table and RLS audit matched exactly: all 15 tables retain RLS, 29 skills remain, and the other 14 tables returned to their pre-test row counts. Both migration versions and names match the original baseline, and Supabase's security advisor reported zero findings. The locally ignored temporary signup credentials and environment import file were removed. The original configured `.env.local` remains present.
+
+### Completion and remaining limitations
+
+- The GitHub App permission update, Vercel identity verification, repository publication, production deployment and Supabase Auth URL configuration have been completed and verified.
+- The deployed prototype retains the approved verified-email development policy. Broad email delivery to arbitrary recipients and a campus-specific enrollment policy require separate confirmation before general campus rollout.
+- GitHub requests remain subject to public API limits, GitHub and Supabase/Vercel availability, and the existing demo browser storage and Web Locks limitations. Hosted responsive verification used Chromium desktop and mobile viewport sizes down to 320px.
+- The original ten-phase roadmap is complete for the deployed hackathon prototype. No further phase has been started.
+
+**GitHub repository URL** — https://github.com/LocoCocoPoko/SquadForge (private, verified).  
+**Hosted application URL** — https://squadforge-rosy.vercel.app/ (verified production deployment).  
+**Hosted verification** — Public routes, deployment configuration, actual signup and hosted email redirect, authenticated feature workflows, live database persistence, access control, demo isolation, mobile layouts and temporary fixture cleanup verified.

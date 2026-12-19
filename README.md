@@ -4,6 +4,10 @@
 
 SquadForge is a campus team formation and collaboration platform for students at Rajagiri School of Engineering & Technology (RSET). It supports recruitment for hackathons, competitions and projects.
 
+- **Hosted prototype:** [SquadForge](https://squadforge-rosy.vercel.app/)
+- **Source repository:** [LocoCocoPoko/SquadForge](https://github.com/LocoCocoPoko/SquadForge) (private)
+- **Verification and release status:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
+
 ## Features
 
 - **Open Slot** — publish teams with vacant roles, search by skills and preferences, apply, review applicants and manage members.
