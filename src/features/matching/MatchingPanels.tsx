@@ -34,8 +34,11 @@ function ScoreBadge({ match }: { match: RoleMatch }) {
       className="match-score"
       aria-label={`Match score ${match.score} out of 100`}
     >
-      <Target size={14} /> <strong>{match.score}</strong>
+      <strong>{match.score}</strong>
       <span>/100</span>
+      <span className="match-score-meter" aria-hidden="true">
+        <span style={{ width: `${match.score}%` }} />
+      </span>
     </span>
   );
 }

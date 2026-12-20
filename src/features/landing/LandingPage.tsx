@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpenCheck,
   Code2,
   Compass,
   Lightbulb,
@@ -33,22 +32,19 @@ const mainLinks = [
 
 const steps = [
   {
-    icon: Compass,
-    title: 'Find your next challenge',
+    title: 'Pick a challenge',
     description:
-      'Discover hackathons, competitions and student-led projects that spark your interest.',
+      'Browse campus events and student-led project ideas.',
   },
   {
-    icon: UsersRound,
-    title: 'Connect with your team',
+    title: 'Fill the roster',
     description:
-      'Find an open role that fits your skills, or recruit students with complementary strengths.',
+      'Apply for an open role or recruit the skills your team needs.',
   },
   {
-    icon: BookOpenCheck,
-    title: 'Build something together',
+    title: 'Get to building',
     description:
-      'Bring your team together, fill the missing roles and take your idea forward.',
+      'Review your team composition and close the remaining skill gaps.',
   },
 ];
 
@@ -247,12 +243,12 @@ export function LandingPage() {
           <div className="landing-container landing-hero-inner">
             <div className="landing-hero-copy">
               <h1 id="landing-headline">
-                RSET Hackathon Roster
+                Find your next campus team.
               </h1>
               <p className="landing-hero-description">
-                Find builders for your next sprint. Browse campus hackathons,
-                recruit for open roles, and connect with students who have the
-                skills your team needs.
+                Discover hackathons, projects and competitions at RSET.
+                Find open roles, meet collaborators and build a team around
+                the skills you need.
               </p>
               <div className="landing-hero-actions">
                 <Link
@@ -270,7 +266,7 @@ export function LandingPage() {
               </div>
               <div className="landing-hero-note">
                 <p>
-                  Open to RSET students across departments and academic years.
+                  For RSET students across departments and academic years.
                 </p>
               </div>
             </div>
@@ -285,15 +281,13 @@ export function LandingPage() {
         >
           <div className="landing-container">
             <div className="landing-section-heading">
-              <h2 id="how-heading">From challenge to roster</h2>
+              <h2 id="how-heading">From challenge to team</h2>
             </div>
             <ol className="landing-steps">
-              {steps.map(({ icon: Icon, title, description }) => (
+              {steps.map(({ title, description }, index) => (
                 <li key={title} className="landing-step">
                   <div className="landing-step-top">
-                    <span className="landing-step-icon">
-                      <Icon size={24} strokeWidth={1.85} aria-hidden="true" />
-                    </span>
+                    <span className="landing-step-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -310,7 +304,8 @@ export function LandingPage() {
         >
           <div className="landing-container">
             <div className="landing-section-heading">
-              <h2 id="features-heading">Explore the workspace</h2>
+              <h2 id="features-heading">One campus. Many ways to build.</h2>
+              <p>Start with an event, a project idea or the skills you want to contribute.</p>
             </div>
             <div className="landing-feature-grid">
               {features.map(

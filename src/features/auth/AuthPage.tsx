@@ -128,11 +128,11 @@ export function AuthPage() {
             <ShieldCheck size={34} />
           </div>
           <h1>
-            Join the RSET roster
+            Your next campus build starts here.
           </h1>
           <p>
-            Sign in with a verified email to discover open roles, share ideas
-            and collaborate with other students.
+            Join the RSET student workspace to find teammates, share projects
+            and manage your applications.
           </p>
           <div className="auth-intro-feature">
             <LockKeyhole size={18} /> Your email stays private.

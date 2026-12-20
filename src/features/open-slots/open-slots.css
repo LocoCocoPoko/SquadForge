@@ -59,16 +59,16 @@
 }
 .recruit-page-heading {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .recruit-page-heading h1 {
-  font-size: clamp(30px, 3.2vw, 43px);
-  line-height: 1.13;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 2.9vw, 36px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
 .recruit-page-heading h1 span {
   color: var(--color-primary);
@@ -88,9 +88,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 11px;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
   color: var(--color-muted);
-  font-size: 12px;
+  font-size: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
 }
 .recruit-board-summary > span {
   display: inline-flex;
@@ -121,8 +123,11 @@
   font-weight: 600;
 }
 .recruit-filter-card {
-  padding: 16px;
+  padding: 8px 0 14px;
   margin-bottom: 17px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 .filter-search-row {
   display: flex;
@@ -202,11 +207,11 @@
   content: '';
   position: absolute;
   bottom: -1px;
-  height: 3px;
+  height: 2px;
   border-radius: 8px 8px 0 0;
   left: 0;
   right: 0;
-  background: var(--color-primary);
+  background: var(--color-active);
 }
 .recruit-tab span {
   min-width: 21px;
@@ -237,16 +242,22 @@
 }
 .recruit-team-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: 17px;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 8px;
 }
 .recruit-team-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px;
+  padding: 20px;
   min-width: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-border);
 }
 .recruit-card-top {
   display: flex;
@@ -259,17 +270,17 @@
   place-items: center;
   width: 45px;
   height: 45px;
-  border-radius: 8px;
-  background: var(--color-subtle);
+  border-radius: 5px;
+  background: var(--color-primary-soft);
   color: var(--color-primary);
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 .recruit-card-name {
   min-width: 0;
   flex: 1;
 }
 .recruit-card-name h2 {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;
@@ -343,10 +354,10 @@
   flex-shrink: 0;
 }
 .recruit-card-roles {
-  padding: 10px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  padding: 12px;
+  background: var(--color-subtle);
+  border: 0;
+  border-radius: 5px;
 }
 .recruit-role-heading {
   display: flex;
@@ -356,7 +367,7 @@
   gap: 7px;
 }
 .recruit-role-heading h3 {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
 }
 .recruit-role-heading > span {
@@ -412,7 +423,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 11px;
-  padding-top: 13px;
+  padding-top: 12px;
   margin-top: auto;
   border-top: 1px solid var(--color-border);
 }
@@ -524,9 +535,9 @@
   display: grid;
   gap: 11px;
   border: 1px solid var(--color-border);
-  background: var(--color-subtle);
+  background: var(--color-canvas);
   padding: 13px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .position-editor > .form-grid {
   align-items: start;
@@ -635,8 +646,10 @@
 }
 .team-detail-heading {
   justify-content: space-between;
-  margin-bottom: 23px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
 }
 .team-detail-title {
   min-width: 0;
@@ -647,10 +660,10 @@
   border-radius: 8px;
 }
 .team-detail-title h1 {
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: clamp(28px, 2.9vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
   overflow-wrap: anywhere;
 }
 .team-detail-title p {
@@ -745,16 +758,19 @@
 .composition-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0;
   margin-bottom: 17px;
+  padding-block: 8px;
+  border-block: 1px solid var(--color-border);
 }
 .composition-stats > div {
   display: grid;
   gap: 4px;
   padding: 12px 8px;
   text-align: center;
-  background: var(--color-subtle);
-  border-radius: 8px;
+  background: transparent;
+  border-radius: 0;
+  border-right: 1px solid var(--color-border);
 }
 .composition-stats strong {
   font-size: 23px;
@@ -840,10 +856,11 @@
   gap: 11px;
 }
 .leader-application {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 0;
   min-width: 0;
+  border-bottom: 1px solid var(--color-border);
 }
 .leader-application-header {
   display: flex;
@@ -1097,4 +1114,47 @@
 .detail-member-count {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+.recruit-team-grid > .recruit-team-card:last-child { border-bottom: 0; }
+.recruit-team-grid > .recruit-team-card:first-child { border-radius: 7px 7px 0 0; }
+.recruit-team-grid > .recruit-team-card:last-child { border-radius: 0 0 7px 7px; }
+.recruit-team-grid > .recruit-team-card:only-child { border-radius: 7px; }
+.composition-stats > div:last-child { border-right: 0; }
+.composition-stats > div:nth-child(3) strong { color: var(--color-active-text); }
+.recruit-card-roles .role-slot:has(.role-icon:not(.role-icon--filled)) .role-name {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+.recruit-team-card .role-slot .status-badge--open {
+  color: var(--color-active-text);
+  background: var(--color-surface);
+}
+.recruit-team-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1120px) {
+  .recruit-team-card {
+    display: grid;
+    grid-template-columns: minmax(0,1.42fr) minmax(0,1fr);
+    grid-template-areas:
+      "heading roles"
+      "organiser roles"
+      "description roles"
+      "metadata roles"
+      "skills roles"
+      "footer footer";
+    gap: 8px 28px;
+    align-items: start;
+    padding: 20px 24px;
+  }
+  .recruit-card-top { grid-area: heading; }
+  .recruit-organiser { grid-area: organiser; }
+  .recruit-card-description { grid-area: description; }
+  .recruit-team-card > .team-metadata { grid-area: metadata; }
+  .recruit-card-roles { grid-area: roles; align-self: stretch; }
+  .recruit-role-list { grid-template-columns: minmax(0,1fr); }
+  .recruit-skills { grid-area: skills; }
+  .recruit-card-footer { grid-area: footer; margin-top: 4px; }
+}
+@media (max-width: 760px) {
+  .recruit-filter-card { padding: 4px 0 12px; }
+  .recruit-team-card { padding: 16px; }
 }

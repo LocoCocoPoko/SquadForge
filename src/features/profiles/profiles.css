@@ -26,10 +26,10 @@
   margin-bottom: 23px;
 }
 .profile-page-heading h1 {
-  font-size: clamp(30px, 3.2vw, 43px);
-  line-height: 1.13;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 2.9vw, 36px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
 .profile-page-heading h1 span {
   color: var(--color-primary);
@@ -41,9 +41,10 @@
   margin-top: 10px;
 }
 .profile-hero {
-  padding: 16px;
+  padding: 22px;
   overflow: hidden;
   margin-bottom: 19px;
+  border-left: 4px solid var(--color-primary);
 }
 .profile-hero-content {
   display: flex;
@@ -54,9 +55,12 @@
 .profile-hero-avatar {
   width: 86px;
   height: 86px;
-  border: 1px solid var(--color-chip-border);
+  border: 0;
   font-size: 28px;
   margin-top: 0;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-radius: 10px;
 }
 .profile-hero-info {
   flex: 1;
@@ -70,8 +74,8 @@
   flex-wrap: wrap;
 }
 .profile-hero-name h2 {
-  font-size: clamp(24px, 2.3vw, 32px);
-  font-weight: 750;
+  font-size: clamp(25px,3vw,34px);
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.22;
   overflow-wrap: anywhere;
@@ -151,9 +155,9 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 3px;
+  height: 2px;
   border-radius: 7px 7px 0 0;
-  background: var(--color-primary);
+  background: var(--color-active);
 }
 .profile-overview-grid {
   display: grid;
@@ -297,15 +301,16 @@
 }
 .profile-project-list {
   display: grid;
-  gap: 12px;
+  gap: 0;
 }
 .profile-project-card {
   display: grid;
   gap: 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 0;
   min-width: 0;
+  border-top: 1px solid var(--color-border);
 }
 .profile-project-header {
   display: flex;
@@ -508,17 +513,18 @@
 }
 .github-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
 }
 .github-repository-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  padding: 18px 0;
+  border: 0;
+  border-radius: 0;
   min-width: 0;
+  border-top: 1px solid var(--color-border);
 }
 .github-repo-header {
   display: flex;
@@ -573,8 +579,8 @@
 .github-activity {
   padding: 11px 12px;
   background: var(--color-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: 0;
+  border-radius: 5px;
 }
 .github-activity h4 > svg {
   color: var(--color-primary);
@@ -743,4 +749,32 @@
     min-width: 0;
     flex: 1;
   }
+}
+.profile-preferences { border-top: 3px solid var(--color-primary); }
+.profile-availability {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: 5px;
+  padding: 10px;
+}
+.github-grid { grid-template-columns: minmax(0,1fr); }
+@media (min-width: 1080px) {
+  .github-repository-card {
+    display: grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+    grid-template-areas:
+      "repo activity"
+      "desc activity"
+      "lang activity"
+      "link activity";
+    column-gap: 26px;
+  }
+  .github-repo-header { grid-area: repo; }
+  .github-repository-card > p { grid-area: desc; }
+  .github-repo-languages { grid-area: lang; }
+  .github-activity { grid-area: activity; }
+  .github-repo-link { grid-area: link; justify-self: start; }
+}
+@media (max-width: 520px) {
+  .profile-hero { padding: 16px; }
 }

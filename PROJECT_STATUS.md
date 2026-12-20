@@ -670,3 +670,39 @@ Two temporary users and profiles (one real signup and one pre-confirmed applican
 **GitHub repository URL** — https://github.com/LocoCocoPoko/SquadForge (private, verified).  
 **Hosted application URL** — https://squadforge-rosy.vercel.app/ (verified production deployment).  
 **Hosted verification** — Public routes, deployment configuration, actual signup and hosted email redirect, authenticated feature workflows, live database persistence, access control, demo isolation, mobile layouts and temporary fixture cleanup verified.
+
+## 21. Complete UI/UX visual refinement
+
+This follow-up refines the existing application on `ui-redesign` from the earlier deployed UI commit `807cade`. The original `main` checkpoint remains `ecb5258`. The frontend uses a warm neutral canvas, forest-green workspace navigation and primary actions, Space Grotesk headings, Inter body text and JetBrains Mono technical metadata.
+
+- Reworked the landing page hierarchy, product preview, workflow steps and feature navigation.
+- Consolidated Opportunities, Open Slot and Idea-to-Team listings into structured, responsive rows, with clearer deadline, vacancy and collaboration states.
+- Refined opportunity, idea and team detail pages, profile editing, public profiles, repositories, matching explanations, role composition and missing-skill visualizations.
+- Standardized field, dropdown, button, modal, focus, loading, alert and empty-state treatments. Native role selections, reduced-motion scrolling, and keyboard, wheel and touch scrolling remain functional.
+- Refined the sign-in and registration presentation and corrected an observed heading-contrast defect. The existing authentication handlers, routes, matching rules, persistence services, Supabase configuration, migrations and RLS policies were preserved.
+
+### Actual regression results
+
+| Executed check | Result |
+| --- | ---: |
+| TypeScript and production build | Passed |
+| Open Slot recruitment and applications | 79 passed |
+| Opportunities, bookmarks and recruitment links | 85 passed |
+| Idea-to-Team, collaboration and linked team formation | 88 passed |
+| Profile editing, public profiles and GitHub integration | 26 passed (6 actual public repositories retrieved) |
+| Matching and team dashboard | 39 passed |
+| Opportunity/profile link routing | 3 passed |
+| Profile visibility and missing GitHub username | 9 passed |
+| Editable role dropdown and validation | 43 passed |
+| Final visual, route and responsive checks | 64 passed |
+| Smooth navigation and reduced motion | 48 passed |
+| Invisible scrollbar and desktop/mobile input | 29 passed |
+| Verified-account Supabase browser workflows | 59 passed |
+
+The completed Chromium suites passed 572 browser assertions, with zero uncaught runtime errors. Desktop, tablet and mobile views including 320px widths were checked. Test-harness issues caused by an obsolete role-input selector and browser debugging-port mismatch were corrected and rerun. The final visual suite specifically verified the sign-in panel contrast and registration field requirements.
+
+The live-data browser suite used the existing Supabase connection with two temporary verified identities and a temporary event. It exercised anonymous catalog access, real password authentication, onboarding, profile persistence, bookmarks, team and application publication, acceptance, matching, idea publication, interest and linked team formation across separate accounts. All temporary accounts, sessions, profiles, teams, ideas, the event and associated bookmarks were removed after sign-out. Independent before/after audits confirmed identical row counts in all 15 application tables, all three existing migrations, and the original 15 RLS policies. The temporary ignored test credentials were removed.
+
+Registration form requirements and invalid login handling were tested again. A fresh SMTP confirmation email was unnecessary for this visual-only refinement; actual delivery and confirmation were verified in the original authentication and deployment phases. Native Safari and Firefox devices were outside the executed Chromium test environment.
+
+The production site remains at https://squadforge-rosy.vercel.app/. The refined branch is ready for Vercel promotion using its existing production environment, with the original Git checkpoint available for rollback.
