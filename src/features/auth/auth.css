@@ -33,32 +33,26 @@
   background: var(--color-primary-soft);
   width: 58px;
   height: 58px;
-  border-radius: 14px;
+  border-radius: 8px;
   margin-bottom: 20px;
+  border: 1px solid var(--color-border);
 }
 .auth-intro-mark {
   width: 76px;
   height: 76px;
-  border-radius: 20px;
-}
-.auth-eyebrow {
-  font-size: 12px;
-  letter-spacing: 1px;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 13px;
+  border-radius: 8px;
 }
 .auth-intro h1 {
   font-size: clamp(36px, 4.5vw, 61px);
   line-height: 1.1;
-  letter-spacing: -2.5px;
+  letter-spacing: -0.02em;
   font-weight: 750;
   color: var(--color-ink);
 }
 .auth-intro h1 span {
   color: var(--color-primary);
 }
-.auth-intro > p:not(.auth-eyebrow) {
+.auth-intro > p {
   font-size: 16px;
   color: var(--color-muted);
   line-height: 1.7;
@@ -69,7 +63,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #536075;
+  color: var(--color-ink);
   font-size: 13px;
   margin: 13px 0;
 }
@@ -77,16 +71,16 @@
   color: var(--color-primary);
 }
 .auth-card {
-  padding: 32px;
+  padding: 16px;
   min-width: 0;
   display: grid;
   gap: 15px;
-  border-radius: 18px;
+  border-radius: 8px;
 }
 .auth-card h1,
 .auth-card h2 {
   font-weight: 740;
-  letter-spacing: -0.7px;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   font-size: 28px;
 }
@@ -138,14 +132,14 @@
   overflow-wrap: anywhere;
 }
 .auth-error {
-  color: #9c3446 !important;
-  background: #fcebed;
+  color: var(--color-ink) !important;
+  background: var(--color-subtle);
 }
 .auth-success {
   display: flex;
   gap: 8px;
-  color: #287752;
-  background: #e7f5ed;
+  color: var(--color-active-text);
+  background: var(--color-subtle);
 }
 .auth-success svg {
   flex-shrink: 0;
@@ -186,9 +180,9 @@
   }
   .auth-intro h1 {
     font-size: 37px;
-    letter-spacing: -1.2px;
+    letter-spacing: -0.02em;
   }
-  .auth-intro > p:not(.auth-eyebrow) {
+  .auth-intro > p {
     font-size: 14px;
     margin: 14px 0;
   }
@@ -196,7 +190,7 @@
     display: none;
   }
   .auth-card {
-    padding: 22px;
+    padding: 16px;
   }
   .auth-header {
     padding: 18px 20px;

@@ -14,7 +14,6 @@ import {
   LogOut,
   Menu,
   ChevronRight,
-  LayoutGrid,
 } from 'lucide-react';
 import { Brand } from './Brand';
 import { Avatar } from '../ui/Display';
@@ -58,7 +57,6 @@ function SidebarContent({
         </div>
       </div>
       <nav className="sidebar-nav" aria-label="Main navigation">
-        <div className="nav-label">WORKSPACE</div>
         {destinations.map(({ path, label, icon: Icon }) => (
           <NavLink
             key={path}
@@ -73,23 +71,6 @@ function SidebarContent({
             <span>{label}</span>
           </NavLink>
         ))}
-        {mode === 'demo' && (
-          <>
-            <div className="nav-divider" />
-            <div className="nav-label">DEVELOPMENT</div>
-            <NavLink
-              end
-              to="/component-preview"
-              onClick={onNavigate}
-              className={({ isActive }) =>
-                `nav-link ${isActive ? 'nav-link--active' : ''}`
-              }
-            >
-              <LayoutGrid size={19} strokeWidth={1.8} />
-              <span>Component preview</span>
-            </NavLink>
-          </>
-        )}
         {auth.configured && (
           <>
             <div className="nav-divider" />
@@ -164,7 +145,7 @@ export function AppShell() {
           ? 'Team details'
           : (destinations.find((destination) =>
               location.pathname.startsWith(destination.path),
-            )?.label ?? 'Component preview');
+            )?.label ?? 'Workspace');
 
   useEffect(() => {
     setDrawer(false);
@@ -218,7 +199,7 @@ export function AppShell() {
             <Brand />
           </div>
           <div className="breadcrumb">
-            <Link to={mode === 'demo' ? '/component-preview' : '/open-slots'}>
+            <Link to="/open-slots">
               Workspace
             </Link>
             <ChevronRight size={15} aria-hidden="true" />

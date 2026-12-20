@@ -127,15 +127,11 @@ export function OpportunitiesPage() {
     <div className="opportunities-page">
       <header className="opportunity-page-heading">
         <div>
-          <p className="opportunity-eyebrow">
-            <Compass size={15} aria-hidden="true" /> OPPORTUNITIES HUB
-          </p>
           <h1>
-            Discover opportunities<span>.</span>
+            Opportunities
           </h1>
           <p>
-            Find your next challenge, explore campus projects, and bring a team
-            together.
+            Browse upcoming hackathons, competitions and campus projects.
           </p>
         </div>
         <Button

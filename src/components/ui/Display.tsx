@@ -24,7 +24,6 @@ export function SkillChip({
 }) {
   return (
     <span className={`skill-chip skill-chip--${category}`}>
-      <span className="skill-dot" aria-hidden="true" />
       {children}
     </span>
   );
@@ -132,7 +131,7 @@ export function ProgressBar({
   return (
     <div className="progress">
       <div className="progress-label">
-        <span>{label}</span>
+        <span>{value}/{max} filled</span>
         <strong>{percent}%</strong>
       </div>
       <div

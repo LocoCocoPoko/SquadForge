@@ -4,14 +4,14 @@
   gap: 9px;
   border: 1px solid var(--color-border);
   padding: 6px 9px;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--color-ink);
   background: white;
   text-align: left;
 }
 .demo-account-trigger:hover {
-  background: #f6f7fb;
-  border-color: #c8cbdc;
+  background: var(--color-subtle);
+  border-color: var(--color-chip-border);
 }
 .demo-account-avatar {
   width: 32px;
@@ -48,14 +48,14 @@
   padding: 10px;
   text-align: left;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .demo-account-option:hover {
-  background: #f7f7fd;
+  background: var(--color-subtle);
 }
 .demo-account-option--active {
-  border-color: #cbc6fb;
-  background: #f2f0ff;
+  border-color: var(--color-chip-border);
+  background: var(--color-subtle);
 }
 .demo-account-option > span:nth-child(2) {
   flex: 1;
@@ -68,7 +68,7 @@
   font-size: 11px;
 }
 .demo-active-check {
-  color: var(--color-primary);
+  color: var(--color-active-text);
   flex-shrink: 0;
 }
 .demo-account-reset {
@@ -84,13 +84,13 @@
 }
 .demo-create-profile { margin-top: 14px; }
 .demo-storage-warning {
-  border: 1px solid #edcf9a;
-  color: #825116;
-  background: #fff8e8;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  background: var(--color-subtle);
   padding: 12px 15px;
   font-size: 13px;
   line-height: 1.6;
-  border-radius: 10px;
+  border-radius: 8px;
   margin-bottom: 18px;
 }
 @media (max-width: 1180px) {

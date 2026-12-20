@@ -54,8 +54,10 @@ export function AuthPage() {
     !location.state.from.startsWith('//')
       ? location.state.from
       : opportunityReturnPath(new URLSearchParams(location.search).get('returnTo'));
-  const destination = requestedDestination ??
-    (session ? readOpportunitySignup(session.user.id) : undefined) ?? '/profile';
+  const destination =
+    requestedDestination ??
+    (session ? readOpportunitySignup(session.user.id) : undefined) ??
+    '/open-slots';
 
   useEffect(() => {
     if (session?.user.email_confirmed_at) {
@@ -125,11 +127,8 @@ export function AuthPage() {
           <div className="auth-intro-mark">
             <ShieldCheck size={34} />
           </div>
-          <p className="auth-eyebrow">RSET STUDENT WORKSPACE</p>
           <h1>
-            Find your people.
-            <br />
-            Build together<span>.</span>
+            Join the RSET roster
           </h1>
           <p>
             Sign in with a verified email to discover open roles, share ideas

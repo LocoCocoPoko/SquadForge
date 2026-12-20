@@ -6,7 +6,6 @@ import {
   BookOpenCheck,
   Code2,
   Compass,
-  GraduationCap,
   Lightbulb,
   Menu,
   Search,
@@ -61,7 +60,6 @@ const features = [
       'Find roles that match your skills, or recruit for the ones your team needs.',
     action: 'Find a team',
     href: '/open-slots',
-    tone: 'indigo',
   },
   {
     icon: Compass,
@@ -70,7 +68,6 @@ const features = [
       'Discover campus events and start forming a team for your next challenge.',
     action: 'Explore opportunities',
     href: '/opportunities',
-    tone: 'blue',
   },
   {
     icon: Lightbulb,
@@ -79,7 +76,6 @@ const features = [
       'Share a project idea and find people who want to help make it happen.',
     action: 'Discover ideas',
     href: '/ideas',
-    tone: 'amber',
   },
   {
     icon: UserRound,
@@ -88,7 +84,6 @@ const features = [
       'Showcase your skills, interests and projects so teammates can discover you.',
     action: 'View profiles',
     href: '/profile',
-    tone: 'green',
   },
 ];
 
@@ -202,8 +197,8 @@ function WorkspacePreview() {
             <StatusBadge status="open" />
           </div>
           <p className="landing-team-description">
-            Making campus life smarter with a team of creative minds and curious
-            builders.
+            Build a campus event tracker. Looking for a backend developer and
+            UI/UX designer.
           </p>
           <div className="chip-row">
             <SkillChip category="frontend">React</SkillChip>
@@ -217,7 +212,7 @@ function WorkspacePreview() {
                 <Avatar name="Maya Thomas" />
                 <Avatar name="Arjun Joseph" tone="teal" />
               </div>
-              <span>2 of 4 members</span>
+              <span>Maya Thomas · Arjun Joseph</span>
             </div>
             <ProgressBar value={2} max={4} label="Team completion" />
           </div>
@@ -236,9 +231,6 @@ function WorkspacePreview() {
           </Link>
         </Card>
       </div>
-      <figcaption className="landing-preview-caption">
-        A preview of how teams can find the skills they need.
-      </figcaption>
     </figure>
   );
 }
@@ -254,16 +246,13 @@ export function LandingPage() {
         <section className="landing-hero" aria-labelledby="landing-headline">
           <div className="landing-container landing-hero-inner">
             <div className="landing-hero-copy">
-              <p className="landing-campus">
-                <GraduationCap size={18} aria-hidden="true" /> Built for RSET
-                students
-              </p>
               <h1 id="landing-headline">
-                Great ideas need <span>the right team.</span>
+                RSET Hackathon Roster
               </h1>
               <p className="landing-hero-description">
-                Discover opportunities, find teammates with complementary
-                skills, and turn your ideas into something real.
+                Find builders for your next sprint. Browse campus hackathons,
+                recruit for open roles, and connect with students who have the
+                skills your team needs.
               </p>
               <div className="landing-hero-actions">
                 <Link
@@ -280,14 +269,8 @@ export function LandingPage() {
                 </Link>
               </div>
               <div className="landing-hero-note">
-                <div className="avatar-stack" aria-hidden="true">
-                  <Avatar name="Maya Thomas" />
-                  <Avatar name="Arjun Joseph" tone="teal" />
-                  <Avatar name="Diya Paul" tone="rose" />
-                </div>
                 <p>
-                  Connect across departments, discover new skills, and
-                  collaborate on what matters to you.
+                  Open to RSET students across departments and academic years.
                 </p>
               </div>
             </div>
@@ -302,17 +285,15 @@ export function LandingPage() {
         >
           <div className="landing-container">
             <div className="landing-section-heading">
-              <h2 id="how-heading">From an idea to a team.</h2>
-              <p>Three simple steps to start collaborating.</p>
+              <h2 id="how-heading">From challenge to roster</h2>
             </div>
             <ol className="landing-steps">
-              {steps.map(({ icon: Icon, title, description }, index) => (
+              {steps.map(({ icon: Icon, title, description }) => (
                 <li key={title} className="landing-step">
                   <div className="landing-step-top">
                     <span className="landing-step-icon">
                       <Icon size={24} strokeWidth={1.85} aria-hidden="true" />
                     </span>
-                    <span className="landing-step-number">0{index + 1}</span>
                   </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -329,18 +310,14 @@ export function LandingPage() {
         >
           <div className="landing-container">
             <div className="landing-section-heading">
-              <h2 id="features-heading">Your campus, more connected.</h2>
-              <p>
-                Everything you need to find collaborators and make your next
-                project happen.
-              </p>
+              <h2 id="features-heading">Explore the workspace</h2>
             </div>
             <div className="landing-feature-grid">
               {features.map(
-                ({ icon: Icon, name, description, action, href, tone }) => (
+                ({ icon: Icon, name, description, action, href }) => (
                   <Card key={name} className="landing-feature-card">
                     <span
-                      className={`landing-feature-icon landing-feature-icon--${tone}`}
+                      className="landing-feature-icon"
                     >
                       <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
                     </span>
@@ -360,10 +337,9 @@ export function LandingPage() {
           <div className="landing-container">
             <div className="landing-bottom-inner">
               <div>
-                <h2 id="bottom-heading">Find your team. Forge your future.</h2>
+                <h2 id="bottom-heading">Ready to fill your roster?</h2>
                 <p>
-                  Start with an opportunity, an idea or a skill you want to
-                  share.
+                  Find open positions or publish the roles your team needs.
                 </p>
               </div>
               <Link
@@ -398,7 +374,6 @@ export function LandingPage() {
               <h2>Learn more</h2>
               <a href="#how-it-works">How it works</a>
               <a href="#features">Features</a>
-              <Link to="/component-preview">Component preview</Link>
             </nav>
           </div>
           <div className="landing-footer-bottom">

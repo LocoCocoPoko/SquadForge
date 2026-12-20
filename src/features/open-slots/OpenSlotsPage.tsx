@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Plus, SlidersHorizontal, UsersRound } from 'lucide-react';
+import { Plus, SlidersHorizontal } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, EmptyState } from '../../components/ui/Display';
 import { SearchField, Select } from '../../components/ui/Fields';
@@ -180,15 +180,11 @@ export function OpenSlotsPage() {
     <div className="open-slot-page">
       <header className="recruit-page-heading">
         <div>
-          <p className="recruit-eyebrow">
-            <UsersRound size={15} /> OPEN SLOT
-          </p>
           <h1>
-            Find your team<span>.</span>
+            RSET team roster
           </h1>
           <p>
-            Discover open roles, bring your skills to a team, or recruit for
-            your own idea.
+            Find an open hackathon role or recruit students for your next sprint.
           </p>
         </div>
         <Button
@@ -348,13 +344,6 @@ export function OpenSlotsPage() {
           <option value="match">Best match</option>
         </Select>
       </div>
-      {view === 'all' && (
-        <TeamRecommendations
-          matches={matches.filter((match) =>
-            visible.some((team) => team.id === match.team.id),
-          )}
-        />
-      )}
       <p className="recruit-results" aria-live="polite">
         Showing {visible.length} {visible.length === 1 ? 'team' : 'teams'}
       </p>
@@ -407,6 +396,13 @@ export function OpenSlotsPage() {
             }
           />
         </Card>
+      )}
+      {view === 'all' && (
+        <TeamRecommendations
+          matches={matches.filter((match) =>
+            visible.some((team) => team.id === match.team.id),
+          )}
+        />
       )}
       {createOpen && (
         <CreateTeamModal

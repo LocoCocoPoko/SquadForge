@@ -104,15 +104,11 @@ export function IdeasPage() {
     <div className="ideas-page">
       <header className="ideas-page-heading">
         <div>
-          <p className="ideas-eyebrow">
-            <Lightbulb size={16} aria-hidden="true" /> IDEA-TO-TEAM
-          </p>
           <h1>
-            Bring ideas to life<span>.</span>
+            Project ideas
           </h1>
           <p>
-            Discover student-led projects, share what you want to build, and
-            find collaborators.
+            Post a project pitch or join a student-led build.
           </p>
         </div>
         <Button

@@ -11,7 +11,6 @@ import type { ReactNode } from 'react';
 import { AppShell, destinations } from '../components/layout/AppShell';
 import { ToastProvider } from '../components/ui/Toast';
 import { Card } from '../components/ui/Display';
-import { ComponentPreview } from './ComponentPreview';
 import { ArrowLeft } from 'lucide-react';
 import { LandingPage } from '../features/landing/LandingPage';
 import { DemoProvider } from '../data/demo/DemoProvider';
@@ -107,7 +106,10 @@ export function App() {
             <Route index element={<LandingPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route element={<WorkspaceGate />}>
-              <Route path="/component-preview" element={<ComponentPreview />} />
+              <Route
+                path="/component-preview"
+                element={<Navigate to="/open-slots" replace />}
+              />
               <Route path="/open-slots" element={<OpenSlotsPage />} />
               <Route path="/teams/:teamId" element={<TeamDetailPage />} />
               <Route path="/opportunities" element={<OpportunitiesPage />} />
@@ -142,10 +144,10 @@ export function App() {
                           Scheduled for Phase {phase} of SquadForge development.
                         </p>
                         <Link
-                          to="/component-preview"
+                          to="/opportunities"
                           className="button button--secondary"
                         >
-                          <ArrowLeft size={16} /> Component preview
+                          <ArrowLeft size={16} /> Opportunities
                         </Link>
                       </Card>
                     }

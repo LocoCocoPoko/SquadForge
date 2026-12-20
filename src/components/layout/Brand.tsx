@@ -27,7 +27,7 @@ export function Brand({ onClick }: { onClick?: () => void }) {
       </span>
       <span>
         Squad<span className="brand-accent">Forge</span>
-        <small>RSET COMMUNITY</small>
+        <small>RSET campus</small>
       </span>
     </Link>
   );

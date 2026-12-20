@@ -146,16 +146,11 @@ function ProfileView({
         </Link>
       )}
       <header className="profile-page-heading">
-        <p>
-          <UserRound size={15} /> {canEdit ? 'MY PROFILE' : 'STUDENT PROFILE'}
-        </p>
         <h1>
-          {canEdit ? 'Your campus profile' : 'Student profile'}
-          <span>.</span>
+          {canEdit ? 'Your student profile' : 'Student profile'}
         </h1>
       </header>
       <Card className="profile-hero">
-        <div className="profile-hero-accent" aria-hidden="true" />
         <div className="profile-hero-content">
           <Avatar name={student.name} className="profile-hero-avatar" />
           <div className="profile-hero-info">
@@ -347,11 +342,8 @@ export function CreateProfilePage() {
         <ArrowLeft size={17} /> Back to My Profile
       </Link>
       <header className="profile-page-heading">
-        <p>
-          <UserRound size={15} /> NEW DEMO PROFILE
-        </p>
         <h1>
-          Create your student profile<span>.</span>
+          Create your student profile
         </h1>
         <p>
           Add your academic details and interests. Projects and external profile

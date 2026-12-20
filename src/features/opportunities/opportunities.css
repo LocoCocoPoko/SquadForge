@@ -9,20 +9,10 @@
   gap: 20px;
   margin-bottom: 15px;
 }
-.opportunity-eyebrow {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  color: var(--color-primary);
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
 .opportunity-page-heading h1 {
   font-size: clamp(30px, 3.2vw, 43px);
   font-weight: 750;
-  letter-spacing: -1.7px;
+  letter-spacing: -0.02em;
   line-height: 1.13;
 }
 .opportunity-page-heading h1 span {
@@ -41,11 +31,13 @@
 .saved-toggle > span {
   min-width: 22px;
   padding: 3px 6px;
-  border-radius: 5px;
-  background: #eeedff;
+  border-radius: 8px;
+  background: var(--color-subtle);
   color: var(--color-primary);
   text-align: center;
   font-size: 11px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .saved-toggle.button--primary > span {
   background: #ffffff2b;
@@ -74,15 +66,15 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #40966c;
+  background: var(--color-active);
 }
 .opportunity-demo-label {
   display: inline-flex;
   align-items: center;
   padding: 5px 9px;
-  border-radius: 7px;
-  background: #eeecff;
-  color: #5b4bc6;
+  border-radius: 8px;
+  background: var(--color-subtle);
+  color: var(--color-ink);
   font-size: 11px;
   font-weight: 600;
 }
@@ -104,7 +96,7 @@
   stroke-width: 1.85;
 }
 .opportunity-filter-card {
-  padding: 14px 18px;
+  padding: 16px;
   margin-bottom: 14px;
 }
 .opportunity-search-row {
@@ -131,7 +123,7 @@
 .opportunity-filters .field label,
 .opportunity-results-bar .field label {
   font-size: 11px;
-  color: #526079;
+  color: var(--color-ink);
 }
 .opportunity-filters .control,
 .opportunity-results-bar .control {
@@ -187,7 +179,7 @@
   display: grid;
   gap: 12px;
   min-width: 0;
-  padding: 20px;
+  padding: 16px;
 }
 .opportunity-card-header {
   display: flex;
@@ -197,28 +189,13 @@
 .opportunity-emblem {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: #eeebff;
+  background: var(--color-subtle);
   color: var(--color-primary);
-}
-.opportunity-emblem--competition {
-  background: #e8f2ff;
-  color: #2459ad;
-}
-.opportunity-emblem--project {
-  background: #e7f5ed;
-  color: #26725a;
-}
-.opportunity-emblem--workshop {
-  background: #fff2dc;
-  color: #986019;
-}
-.opportunity-emblem--other {
-  background: #fcecf5;
-  color: #a13b73;
+  border: 1px solid var(--color-border);
 }
 .opportunity-card-title {
   min-width: 0;
@@ -227,7 +204,7 @@
 .opportunity-card-title h2 {
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -249,13 +226,13 @@
 }
 .opportunity-bookmark--saved {
   color: var(--color-primary);
-  background: #f2f0ff;
-  border-color: #d2cefa;
+  background: var(--color-subtle);
+  border-color: var(--color-chip-border);
 }
 .opportunity-bookmark--saved:hover:not(:disabled) {
   color: var(--color-primary-dark);
-  background: #ebe8ff;
-  border-color: #bdb7fa;
+  background: var(--color-subtle);
+  border-color: var(--color-chip-border);
 }
 .opportunity-card-category {
   display: flex;
@@ -266,11 +243,13 @@
 .opportunity-category-badge {
   display: inline-flex;
   padding: 4px 8px;
-  border-radius: 7px;
-  color: #5d697f;
-  background: #f0f2f6;
+  border-radius: 8px;
+  color: var(--color-chip-text);
+  background: var(--color-subtle);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
+  border: 1px solid var(--color-chip-border);
+  font-family: var(--font-mono);
 }
 .opportunity-eligibility {
   color: var(--color-muted);
@@ -278,7 +257,7 @@
   line-height: 1.5;
 }
 .opportunity-description {
-  color: #566276;
+  color: var(--color-muted);
   font-size: 13px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -300,7 +279,7 @@
 }
 .opportunity-meta svg {
   flex-shrink: 0;
-  color: #657189;
+  color: var(--color-muted);
 }
 .opportunity-skills {
   gap: 6px;
@@ -332,24 +311,13 @@
   gap: 5px;
   width: fit-content;
   padding: 5px 8px;
-  color: #596478;
-  background: #f0f2f6;
-  border-radius: 7px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border-radius: 8px;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.35;
-}
-.opportunity-deadline-badge--open {
-  color: #4f42bc;
-  background: #eeebff;
-}
-.opportunity-deadline-badge--urgent {
-  color: #925b13;
-  background: #fff1dc;
-}
-.opportunity-deadline-badge--closed {
-  color: #8e4450;
-  background: #f8edef;
+  border: 1px solid var(--color-border);
 }
 .opportunity-recruiting-link {
   display: inline-flex;
@@ -388,7 +356,7 @@
   padding: 8px 11px;
 }
 .registration-unavailable {
-  color: #7b8496;
+  color: var(--color-muted);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -410,7 +378,7 @@
   min-width: 0;
 }
 .deadline-panel {
-  padding: 17px;
+  padding: 16px;
 }
 .deadline-panel-heading {
   display: flex;
@@ -423,14 +391,14 @@
   flex-shrink: 0;
   width: 38px;
   height: 38px;
-  background: #fff1dc;
-  color: #925b13;
-  border-radius: 9px;
+  background: var(--color-subtle);
+  color: var(--color-ink);
+  border-radius: 8px;
 }
 .deadline-panel-heading h2 {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.02em;
 }
 .deadline-panel-heading p {
   font-size: 11px;
@@ -460,7 +428,7 @@
 }
 .deadline-panel-list > a > svg {
   flex-shrink: 0;
-  color: #7a8495;
+  color: var(--color-muted);
   margin-top: 3px;
 }
 .deadline-panel-list strong {
@@ -482,7 +450,7 @@
   font-weight: 600;
 }
 .deadline-panel-status--urgent {
-  color: #925b13;
+  color: var(--color-ink);
 }
 .deadline-panel-empty {
   font-size: 12px;
@@ -519,7 +487,7 @@
 .opportunity-detail-title .opportunity-emblem {
   width: 61px;
   height: 61px;
-  border-radius: 14px;
+  border-radius: 8px;
 }
 .opportunity-detail-title > div {
   min-width: 0;
@@ -533,7 +501,7 @@
   font-weight: 750;
   font-size: clamp(26px, 3.1vw, 38px);
   line-height: 1.2;
-  letter-spacing: -1.1px;
+  letter-spacing: -0.02em;
   margin-top: 8px;
   overflow-wrap: anywhere;
 }
@@ -565,12 +533,12 @@
   min-width: 0;
 }
 .opportunity-detail-grid .card {
-  padding: 20px;
+  padding: 16px;
 }
 .opportunity-detail-grid h2 {
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
 }
 .opportunity-about > p {
   color: var(--color-muted);
@@ -610,11 +578,13 @@
   padding: 5px 8px;
   flex-shrink: 0;
   white-space: nowrap;
-  background: #eeebff;
+  background: var(--color-subtle);
   color: var(--color-primary);
   font-size: 11px;
   font-weight: 650;
-  border-radius: 7px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .opportunity-teams-list {
   display: grid;
@@ -624,14 +594,14 @@
   position: relative;
   padding: 13px;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 11px;
 }
 .opportunity-team-row:hover {
-  border-color: #c8c2ef;
-  background: #fbfaff;
+  border-color: var(--color-chip-border);
+  background: var(--color-subtle);
 }
 .opportunity-team-icon {
   display: grid;
@@ -639,8 +609,8 @@
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  border-radius: 9px;
-  background: #eeebff;
+  border-radius: 8px;
+  background: var(--color-subtle);
   color: var(--color-primary);
 }
 .opportunity-team-row > div {
@@ -758,7 +728,7 @@
     padding: 16px;
   }
   .opportunity-filter-card {
-    padding: 15px;
+    padding: 16px;
   }
   .opportunity-detail-grid .card {
     padding: 16px;
@@ -774,7 +744,7 @@
     gap: 14px;
   }
   .opportunity-page-heading h1 {
-    letter-spacing: -1px;
+    letter-spacing: -0.02em;
   }
   .opportunity-board-summary {
     margin-bottom: 16px;
@@ -808,7 +778,8 @@
   .opportunity-emblem {
     width: 40px;
     height: 40px;
-    border-radius: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
   }
   .opportunity-bookmark {
     font-size: 11px;
@@ -856,4 +827,11 @@
   .opportunity-detail-actions .opportunity-form-button {
     white-space: normal;
   }
+}
+.opportunity-deadline-badge--open svg {
+  color: var(--color-active);
+}
+.opportunity-deadline-badge--urgent {
+  border-color: var(--color-chip-border);
+  font-weight: 700;
 }
