@@ -705,4 +705,4 @@ The live-data browser suite used the existing Supabase connection with two tempo
 
 Registration form requirements and invalid login handling were tested again. A fresh SMTP confirmation email was unnecessary for this visual-only refinement; actual delivery and confirmation were verified in the original authentication and deployment phases. Native Safari and Firefox devices were outside the executed Chromium test environment.
 
-The production site remains at https://squadforge-rosy.vercel.app/. The refined branch is ready for Vercel promotion using its existing production environment, with the original Git checkpoint available for rollback.
+Vercel promoted UI refinement commit `1d851a9` to [production](https://squadforge-rosy.vercel.app/) using the existing production environment (deployment `5areE9Fii4CnF9v3NBKAz9ccZWes`). The public landing page served the new release title, and direct requests to `/opportunities`, `/auth`, `/open-slots`, `/ideas` and `/profile` all returned HTTP 200. The original Git checkpoint remains available for rollback.
