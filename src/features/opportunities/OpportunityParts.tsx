@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Bookmark,
@@ -17,7 +17,8 @@ import {
 import { Button } from '../../components/ui/Button';
 import { Card, SkillChip } from '../../components/ui/Display';
 import { useToast } from '../../components/ui/Toast';
-import { useDemo } from '../../data/demo/DemoProvider';
+import { useOpportunityAccess } from './PublicOpportunities';
+import { bookmarkSignIn, opportunitySignIn } from './opportunityNavigation';
 import { isOpportunityClosed } from '../../data/demo/dates';
 import {
   formatDeadline,
@@ -68,16 +69,21 @@ export function BookmarkButton({
 }: {
   opportunity: DemoOpportunity;
 }) {
-  const { state, saveOpportunity } = useDemo();
+  const { workspace } = useOpportunityAccess();
+  const navigate = useNavigate();
   const notify = useToast();
   const [saving, setSaving] = useState(false);
-  const saved = isOpportunitySaved(state, opportunity.id);
+  const saved = Boolean(workspace && isOpportunitySaved(workspace.state, opportunity.id));
 
   async function toggle() {
     if (saving) return;
+    if (!workspace) {
+      navigate(bookmarkSignIn(opportunity.id));
+      return;
+    }
     setSaving(true);
     try {
-      await saveOpportunity(opportunity.id, !saved);
+      await workspace.saveOpportunity(opportunity.id, !saved);
       notify({
         title: saved ? 'Bookmark removed' : 'Opportunity saved',
         description: opportunity.title,
@@ -135,16 +141,15 @@ export function RecruitingLink({
 }: {
   opportunity: DemoOpportunity;
 }) {
-  const { state } = useDemo();
-  const count = recruitingTeamsForOpportunity(state, opportunity.id).length;
+  const { workspace } = useOpportunityAccess();
+  const count = workspace ? recruitingTeamsForOpportunity(workspace.state, opportunity.id).length : null;
   return (
     <Link
       className="opportunity-recruiting-link"
       to={`/open-slots?opportunity=${encodeURIComponent(opportunity.id)}`}
     >
       <UsersRound size={15} aria-hidden="true" />
-      <strong>{count}</strong>{' '}
-      {count === 1 ? 'team recruiting' : 'teams recruiting'}{' '}
+      {count === null ? 'Sign in to view teams' : <><strong>{count}</strong>{' '}{count === 1 ? 'team recruiting' : 'teams recruiting'}{' '}</>}
       <ArrowRight size={13} aria-hidden="true" />
     </Link>
   );
@@ -232,11 +237,12 @@ export function FormTeamButton({
   onForm: () => void;
 }) {
   const closed = isOpportunityClosed(opportunity);
-  const { state } = useDemo();
-  const eligibility = opportunityEligibilityReason(
+  const { workspace } = useOpportunityAccess();
+  const navigate = useNavigate();
+  const eligibility = workspace ? opportunityEligibilityReason(
     opportunity,
-    studentById(state, state.activeStudentId),
-  );
+    studentById(workspace.state, workspace.state.activeStudentId),
+  ) : undefined;
   return (
     <Button
       className="opportunity-form-button"
@@ -245,7 +251,10 @@ export function FormTeamButton({
       title={
         closed ? 'Registration for this opportunity has closed.' : eligibility
       }
-      onClick={onForm}
+      onClick={() => {
+        if (workspace) onForm();
+        else navigate(opportunitySignIn(`/opportunities/${opportunity.id}?intent=form-team`));
+      }}
     >
       {closed
         ? 'Registration closed'

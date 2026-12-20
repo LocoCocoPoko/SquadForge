@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { RefreshCw, UserRound } from 'lucide-react';
 import { Brand } from '../../components/layout/Brand';
 import { Card, LoadingSkeleton } from '../../components/ui/Display';
@@ -13,6 +13,7 @@ import type { DemoContextValue } from '../demo/DemoProvider';
 import { normalizeProfile, normalizeProject } from '../demo/profiles';
 import { supabase } from './client';
 import { useWorkspaceAuth } from './WorkspaceAuth';
+import { isOpportunityPath } from '../../features/opportunities/opportunityNavigation';
 
 function workspaceResult(value: unknown, id: string): DemoState {
   if (typeof value !== 'object' || value === null)
@@ -47,6 +48,7 @@ export function LiveProvider({
 }) {
   const { signOut } = useWorkspaceAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const notify = useToast();
   const [state, setState] = useState<DemoState | null>(null);
   const [issue, setIssue] = useState('');
@@ -265,7 +267,9 @@ export function LiveProvider({
             </p>
             <ProfileEditor
               onCancel={leaveWorkspace}
-              onSaved={() => navigate('/profile')}
+              onSaved={() => {
+                if (!isOpportunityPath(location.pathname)) navigate('/profile');
+              }}
             />
           </Card>
         </main>

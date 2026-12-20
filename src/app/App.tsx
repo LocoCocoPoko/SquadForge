@@ -25,6 +25,8 @@ import { OpenSlotsPage } from '../features/open-slots/OpenSlotsPage';
 import { TeamDetailPage } from '../features/open-slots/TeamDetailPage';
 import { OpportunitiesPage } from '../features/opportunities/OpportunitiesPage';
 import { OpportunityDetailPage } from '../features/opportunities/OpportunityDetailPage';
+import { PublicOpportunities } from '../features/opportunities/PublicOpportunities';
+import { isOpportunityPath } from '../features/opportunities/opportunityNavigation';
 import { IdeasPage } from '../features/ideas/IdeasPage';
 import { IdeaDetailPage } from '../features/ideas/IdeaDetailPage';
 import {
@@ -63,7 +65,8 @@ function WorkspaceGate() {
         </Card>
       </main>
     );
-  if (!session?.user.email_confirmed_at)
+  if (!session?.user.email_confirmed_at) {
+    if (isOpportunityPath(location.pathname)) return <PublicOpportunities />;
     return (
       <Navigate
         to="/auth"
@@ -71,6 +74,7 @@ function WorkspaceGate() {
         state={{ from: location.pathname + location.search }}
       />
     );
+  }
   if (location.pathname === '/component-preview')
     return <Navigate to="/open-slots" replace />;
   return (

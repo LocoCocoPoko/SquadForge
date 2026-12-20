@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Bookmark,
@@ -10,7 +10,8 @@ import {
 import { Card, EmptyState, FilterChip } from '../../components/ui/Display';
 import { SearchField, Select } from '../../components/ui/Fields';
 import { Button } from '../../components/ui/Button';
-import { useDemo } from '../../data/demo/DemoProvider';
+import { useOpportunityAccess } from './PublicOpportunities';
+import { opportunitySignIn } from './opportunityNavigation';
 import { isOpportunityClosed, localDate } from '../../data/demo/dates';
 import {
   compareClosingSoon,
@@ -47,19 +48,20 @@ const initialFilters = {
 };
 
 export function OpportunitiesPage() {
-  const { state, mode } = useDemo();
+  const { workspace, opportunities } = useOpportunityAccess();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<EventType | ''>('');
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(() => Boolean(workspace && params.get('view') === 'saved'));
   const [filters, setFilters] = useState(initialFilters);
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const [forming, setForming] = useState<DemoOpportunity | null>(null);
   const today = localDate();
-  const saved = state.opportunities.filter((opportunity) =>
-    isOpportunitySaved(state, opportunity.id),
-  );
-  const source = savedOnly ? saved : state.opportunities;
+  const saved = workspace ? opportunities.filter((opportunity) =>
+    isOpportunitySaved(workspace.state, opportunity.id),
+  ) : [];
+  const source = savedOnly ? saved : opportunities;
   const query = search.trim().toLowerCase();
   const activeFilters = Object.entries(filters).filter(
     ([key, value]) => key !== 'sort' && value,
@@ -104,11 +106,11 @@ export function OpportunitiesPage() {
         );
       return b.createdAt.localeCompare(a.createdAt);
     });
-  const upcoming = state.opportunities
+  const upcoming = opportunities
     .filter((item) => item.deadline && !isOpportunityClosed(item, today))
     .sort((a, b) => compareClosingSoon(a, b, today))
     .slice(0, 3);
-  const openCount = state.opportunities.filter(
+  const openCount = opportunities.filter(
     (item) => !isOpportunityClosed(item, today),
   ).length;
 
@@ -148,12 +150,16 @@ export function OpportunitiesPage() {
           }
           aria-pressed={savedOnly}
           onClick={() => {
+            if (!workspace) {
+              navigate(opportunitySignIn('/opportunities?view=saved'));
+              return;
+            }
             setSavedOnly(!savedOnly);
             clearFilters();
           }}
         >
           {savedOnly ? 'Saved opportunities' : 'Saved'}{' '}
-          <span>{saved.length}</span>
+          {workspace && <span>{saved.length}</span>}
         </Button>
       </header>
       <div className="opportunity-board-summary">
@@ -161,7 +167,7 @@ export function OpportunitiesPage() {
           <span className="opportunity-summary-dot" />
           <strong>{openCount}</strong> active opportunities
         </span>
-        {mode === 'demo' && (
+        {workspace?.mode === 'demo' && (
           <span className="opportunity-demo-label">
             Sample events &amp; dates
           </span>

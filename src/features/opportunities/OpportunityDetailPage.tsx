@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,15 +9,18 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { Card, EmptyState } from '../../components/ui/Display';
-import { useDemo } from '../../data/demo/DemoProvider';
+import { useOpportunityAccess } from './PublicOpportunities';
+import { consumeBookmarkIntent } from './opportunityNavigation';
+import { useToast } from '../../components/ui/Toast';
 import { isOpportunityClosed } from '../../data/demo/dates';
 import {
   formatDeadline,
   openRoles,
+  opportunityEligibilityReason,
   studentById,
 } from '../../data/demo/recruitment';
 import { ProfileLink } from '../profiles/ProfileLink';
-import { recruitingTeamsForOpportunity } from '../../data/demo/opportunities';
+import { isOpportunitySaved, recruitingTeamsForOpportunity } from '../../data/demo/opportunities';
 import { recommendTeams, teamSkillCoverage } from '../../data/demo/matching';
 import { departments } from '../../types/recruitment';
 import {
@@ -35,12 +38,39 @@ import './opportunities.css';
 
 export function OpportunityDetailPage() {
   const { opportunityId } = useParams();
-  const { state } = useDemo();
+  const { workspace, opportunities } = useOpportunityAccess();
+  const state = workspace?.state;
   const navigate = useNavigate();
+  const notify = useToast();
+  const [params, setParams] = useSearchParams();
   const [forming, setForming] = useState(false);
-  const opportunity = state.opportunities.find(
+  const handledIntent = useRef('');
+  const opportunity = opportunities.find(
     (item) => item.id === opportunityId,
   );
+  const intent = params.get('intent');
+
+  useEffect(() => {
+    if (!workspace || !opportunity || (intent !== 'bookmark' && intent !== 'form-team')) return;
+    const key = `${opportunity.id}:${intent}`;
+    if (handledIntent.current === key) return;
+    handledIntent.current = key;
+    const next = new URLSearchParams(params);
+    next.delete('intent');
+    next.delete('ticket');
+    setParams(next, { replace: true });
+    if (intent === 'form-team') {
+      if (!isOpportunityClosed(opportunity) && !opportunityEligibilityReason(opportunity, studentById(workspace.state, workspace.state.activeStudentId))) setForming(true);
+    } else if (consumeBookmarkIntent(opportunity.id, params.get('ticket')) &&
+      !isOpportunitySaved(workspace.state, opportunity.id)) {
+      void workspace.saveOpportunity(opportunity.id, true).then(() => {
+        notify({ title: 'Opportunity saved', description: opportunity.title });
+      }).catch((cause: unknown) => {
+        notify({ title: 'Unable to save opportunity', description: cause instanceof Error ? cause.message : undefined, variant: 'error' });
+      });
+    }
+  }, [workspace, opportunity, intent, params, setParams, notify]);
+
   if (!opportunity)
     return (
       <Card className="opportunity-not-found">
@@ -55,9 +85,9 @@ export function OpportunityDetailPage() {
         />
       </Card>
     );
-  const teams = recruitingTeamsForOpportunity(state, opportunity.id);
+  const teams = state ? recruitingTeamsForOpportunity(state, opportunity.id) : [];
   const matches = new Map(
-    recommendTeams(state, state.activeStudentId, teams).map((match) => [
+    (state ? recommendTeams(state, state.activeStudentId, teams) : []).map((match) => [
       match.team.id,
       match,
     ]),
@@ -116,11 +146,18 @@ export function OpportunityDetailPage() {
                 <h2>Teams recruiting for this opportunity</h2>
                 <p>Join an existing team or create your own.</p>
               </div>
-              <span className="opportunity-team-count">
+              {workspace && <span className="opportunity-team-count">
                 {teams.length} recruiting
-              </span>
+              </span>}
             </div>
-            {teams.length ? (
+            {!state ? (
+              <EmptyState
+                icon={<UsersRound size={24} />}
+                title="Sign in to view recruiting teams"
+                description="Sign in to explore open roles and connect with other students."
+                action={<RecruitingLink opportunity={opportunity} />}
+              />
+            ) : teams.length ? (
               <div className="opportunity-teams-list">
                 {teams.map((team) => {
                   const match = matches.get(team.id);
@@ -187,9 +224,9 @@ export function OpportunityDetailPage() {
                 }
               />
             )}
-            <div className="opportunity-teams-footer">
+            {workspace && <div className="opportunity-teams-footer">
               <RecruitingLink opportunity={opportunity} />
-            </div>
+            </div>}
           </Card>
         </div>
         <div className="opportunity-detail-side">

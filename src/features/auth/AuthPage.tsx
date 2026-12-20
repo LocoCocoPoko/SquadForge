@@ -14,6 +14,12 @@ import { Card } from '../../components/ui/Display';
 import { Input } from '../../components/ui/Fields';
 import { supabase } from '../../data/supabase/client';
 import { useWorkspaceAuth } from '../../data/supabase/WorkspaceAuth';
+import {
+  clearOpportunitySignup,
+  opportunityReturnPath,
+  readOpportunitySignup,
+  rememberOpportunitySignup,
+} from '../opportunities/opportunityNavigation';
 import './auth.css';
 
 export function AuthPage() {
@@ -42,16 +48,19 @@ export function AuthPage() {
         'The email verification link is invalid or has expired. Register again to request a new verification email.',
       );
   }, [location.search, location.hash]);
-  const destination =
+  const requestedDestination =
     typeof location.state?.from === 'string' &&
     location.state.from.startsWith('/') &&
     !location.state.from.startsWith('//')
       ? location.state.from
-      : '/profile';
+      : opportunityReturnPath(new URLSearchParams(location.search).get('returnTo'));
+  const destination = requestedDestination ??
+    (session ? readOpportunitySignup(session.user.id) : undefined) ?? '/profile';
 
   useEffect(() => {
     if (session?.user.email_confirmed_at) {
       selectMode('live');
+      clearOpportunitySignup(session.user.id);
       navigate(destination, { replace: true });
     }
   }, [session?.user.email_confirmed_at, destination, navigate]);
@@ -70,10 +79,9 @@ export function AuthPage() {
           options: { emailRedirectTo: `${window.location.origin}/auth` },
         });
         if (failure) throw new Error(failure.message);
-        if (data.session?.user.email_confirmed_at) {
-          selectMode('live');
-          navigate(destination, { replace: true });
-        } else {
+        if (!data.session?.user.email_confirmed_at) {
+          if (data.user && requestedDestination)
+            rememberOpportunitySignup(data.user.id, requestedDestination);
           setMessage(
             'Check your email for the verification link. Once your email is confirmed, sign in to continue.',
           );
@@ -88,8 +96,6 @@ export function AuthPage() {
           await signOut();
           throw new Error('Verify your email before entering the workspace.');
         }
-        selectMode('live');
-        navigate(destination, { replace: true });
       }
     } catch (cause) {
       setError(
