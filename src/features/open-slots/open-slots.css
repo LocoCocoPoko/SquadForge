@@ -557,6 +557,14 @@
   padding: 13px;
   border-radius: 10px;
 }
+.position-editor > .form-grid {
+  align-items: start;
+}
+.position-role-field {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
 .position-editor-heading {
   display: flex;
   align-items: center;

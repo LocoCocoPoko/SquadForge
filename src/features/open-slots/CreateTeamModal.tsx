@@ -31,6 +31,61 @@ import type {
 } from '../../types/recruitment';
 import { interestedStudents } from '../../data/demo/ideas';
 
+const customRoleOption = 'custom-role';
+
+function PositionRoleField({
+  index,
+  name,
+  error,
+  onChange,
+}: {
+  index: number;
+  name: string;
+  error?: string;
+  onChange: (name: string) => void;
+}) {
+  const [customSelected, setCustomSelected] = useState(false);
+  const isCustom = customSelected || (!!name && !roleNames.includes(name));
+
+  return (
+    <div className="position-role-field">
+      <Select
+        label={`Role ${index + 1}`}
+        required
+        value={isCustom ? customRoleOption : name}
+        error={isCustom ? undefined : error}
+        onChange={(event) => {
+          const next = event.target.value;
+          const custom = next === customRoleOption;
+          setCustomSelected(custom);
+          onChange(custom ? '' : next);
+        }}
+      >
+        <option value="">Choose a role</option>
+        {roleNames.map((role) => (
+          <option key={role} value={role}>
+            {role}
+          </option>
+        ))}
+        <option value={customRoleOption}>
+          {isCustom && name ? name : 'Custom role…'}
+        </option>
+      </Select>
+      {isCustom && (
+        <Input
+          label={`Custom role ${index + 1} name`}
+          required
+          maxLength={60}
+          value={name}
+          placeholder="Enter a role name"
+          onChange={(event) => onChange(event.target.value)}
+          error={error}
+        />
+      )}
+    </div>
+  );
+}
+
 export function CreateTeamModal({
   onClose,
   onCreated,
@@ -374,11 +429,6 @@ export function CreateTeamModal({
               </p>
             </div>
           )}
-          <datalist id="recruitment-role-names">
-            {roleNames.map((role) => (
-              <option key={role} value={role} />
-            ))}
-          </datalist>
           {positions.slice(0, size).map((position, index) => (
             <div className="position-editor" key={index}>
               <div className="position-editor-heading">
@@ -432,16 +482,10 @@ export function CreateTeamModal({
                 </Select>
               )}
               <div className="form-grid">
-                <Input
-                  label={`Role ${index + 1}`}
-                  list="recruitment-role-names"
-                  required
-                  maxLength={60}
-                  value={position.name}
-                  placeholder="e.g. Backend developer"
-                  onChange={(e) =>
-                    editPosition(index, { name: e.target.value })
-                  }
+                <PositionRoleField
+                  index={index}
+                  name={position.name}
+                  onChange={(name) => editPosition(index, { name })}
                   error={
                     attempted && !position.name.trim()
                       ? 'Enter a role name.'
